@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <title>Football History GPT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a class="brand" href="#" aria-label="Football History home" id="new-chat">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4"/><path d="m24 12 7 5-2.6 8h-8.8L17 17l7-5Zm-7 5-7-1m18 1 7-1m-14 8-3.8 7M29 25l3.8 7M17 17l-5 11 7.2 7m11.8-18 5 11-7.2 7M19.6 25h8.8m-9.2 7H29" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-copy"><strong>Pitchside</strong><small>Football History GPT</small></span>
+          </a>
+          <button class="new-chat-button" id="new-chat-button" type="button">
+            <span class="plus-icon" aria-hidden="true">＋</span><span>New chat</span>
+            <span class="shortcut">Ctrl K</span>
+          </button>
+          <div class="nav-label">YOUR SPACE</div>
+          <button class="nav-item active" type="button" id="home-nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8v8.1a1.1 1.1 0 0 1-1.1 1.1h-4.6v-6h-4.6v6H5.1A1.1 1.1 0 0 1 4 18.9v-8.1Z"/></svg>
+            <span>Explore history</span>
+          </button>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="side-card">
+            <div class="side-card-icon"><span>✦</span></div>
+            <div><strong>Small model, big game</strong><p>Built from scratch as a learning project.</p></div>
+          </div>
+          <div class="profile-row">
+            <div class="avatar">A</div>
+            <div class="profile-copy"><strong>Local workspace</strong><small>Private demo</small></div>
+            <button class="more-button" type="button" aria-label="More options">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Toggle sidebar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="mobile-brand"><span class="mini-ball">⚽</span><strong>Pitchside</strong></div>
+            <span class="crumb-divider">/</span>
+            <span class="topbar-title">Football History GPT</span>
+            <span class="beta-tag">DEMO</span>
+          </div>
+          <div class="topbar-right">
+            <span class="local-badge"><span class="status-dot" id="status-dot"></span><span id="status-text">Connecting</span></span>
+            <button class="icon-button share-button" id="about-button" type="button" aria-label="About this demo" title="About this demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="chat-scroll" id="chat-scroll">
+          <div class="welcome" id="welcome">
+            <div class="hero-orbit">
+              <div class="hero-ball">⚽</div>
+              <span class="orbit-dot orbit-dot-one"></span><span class="orbit-dot orbit-dot-two"></span>
+            </div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE BEAUTIFUL GAME, IN CONTEXT <span class="eyebrow-line"></span></div>
+            <h1>Every era has<br /><em>a story.</em></h1>
+            <p class="welcome-description">Ask about the moments, people, rules, and rivalries that shaped football. I’ll find a passage in our history notes.</p>
+            <div class="suggestion-grid">
+              <button class="suggestion-card" data-prompt="Who won the first FIFA World Cup?" type="button">
+                <span class="suggestion-icon trophy">♜</span><span><strong>The first World Cup</strong><small>Who lifted the very first trophy?</small></span><span class="card-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="How did the rules of football begin?" type="button">
+                <span class="suggestion-icon rules">⌁</span><span><strong>Rules of the game</strong><small>From local codes to one rulebook</small></span><span class="card-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="How has women's football changed?" type="button">
+                <span class="suggestion-icon women">✳</span><span><strong>The women's game</strong><small>A history of growth and change</small></span><span class="card-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="What was Total Football?" type="button">
+                <span class="suggestion-icon tactics">◉</span><span><strong>Ideas that changed play</strong><small>Discover Total Football</small></span><span class="card-arrow">↗</span>
+              </button>
+            </div>
+            <div class="welcome-footnote"><span class="tiny-shield">✦</span> Replies come from local notes · No live web search</div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="composer-form">
+            <textarea id="message-input" rows="1" maxlength="500" placeholder="Ask about football history…" aria-label="Ask about football history"></textarea>
+            <div class="composer-tools">
+              <div class="composer-hint"><span class="keycap">↵</span> to send <span class="hint-divider">·</span> <span class="keycap">shift ↵</span> for a new line</div>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+              </button>
+            </div>
+          </form>
+          <div class="composer-disclaimer" id="disclaimer">A tiny learning demo · Answers are excerpts from the included football-history corpus.</div>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="about-dialog" id="about-dialog">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+      <div class="dialog-mark">⚽</div>
+      <h2>About this demo</h2>
+      <p>Pitchside is a local football-history chat demo. It searches a small set of notes created for this project and shows the closest passages.</p>
+      <p>The scratch-trained GPT checkpoint is included in the project, but it is still too small to answer questions reliably. This page uses note search so the answers stay grounded.</p>
+      <div class="dialog-foot"><span class="status-dot"></span> Runs on this computer · No account needed</div>
+    </dialog>
+
+    <script src="football_notes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
